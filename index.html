@@ -138,14 +138,14 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font
 
 <header class="intro">
   <div class="intro-text">
-    <span class="eyebrow">Patricia Filipovic · March to October 2026</span>
+    <span class="eyebrow">Patricia Filipovic · March to November 2026</span>
     <h1>What I've built and kept running with Claude</h1>
     <p class="lede">Since March 2026 I've been building personal systems with Claude that run my job search, my mornings and my email. I've become quite comfortable working with AI and maintaining the agents and automations I build, mostly with Claude (Chat, Code, and Cowork) and ChatGPT (Chat and Codex), including connecting them through APIs to other software like Notion.</p>
     <p>Claude Code wrote the code at my direction. My part has been deciding what each system should do and catching it when it went wrong. The part I enjoy most is keeping it all in order, knowing what each tool is for and whether it's still worth what it costs.</p>
     <p>This page is the record of that work, including the routines that were improved, replaced or retired along the way.</p>
   </div>
   <div class="figures" aria-label="Figures from the work">
-    <div class="fig"><b>14</b><span>scheduled jobs tracked in one registry with a weekly health check</span></div>
+    <div class="fig"><b>15</b><span>scheduled jobs tracked in one registry with a weekly health check</span></div>
     <div class="fig"><b>3,387</b><span>notes in Open Brain, my personal knowledge base</span></div>
     <div class="fig"><b>460K → 7K</b><span>tokens per morning brief after the rebuild</span></div>
     <div class="fig"><b>~$151 → ~$50</b><span>monthly cost of AI job scoring, same model</span></div>
@@ -203,7 +203,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font
   <div class="section-head">
     <span class="eyebrow">Inventory</span>
     <h2 id="inventory">Every AI tool and automation I run</h2>
-    <p>This is my registry as of October 2026, in plain language. Usage figures come from the per-run token logs.</p>
+    <p>This is my registry as of November 2026, in plain language. Usage figures come from the per-run token logs.</p>
   </div>
   <div class="tablewrap">
     <table class="inv">
@@ -219,6 +219,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font
         <tr><td>Review apply step<small>Daily 8:00pm</small></td><td>Apply the changes I approved</td><td>None</td><td>Notion review page, local records</td><td class="num">0 tokens</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Weekly code review<small>Sundays 10:30am</small></td><td>Find bugs in one changed automation a week</td><td>Sonnet 5.5, high effort</td><td>Local code, read only</td><td class="num">~25K tokens/unit</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Health check<small>Sundays 10:00am</small></td><td>Compare the registry with what's running, read error logs, report usage</td><td>Claude task, one script</td><td>One exact permission, Notion health log</td><td class="num">logged weekly</td><td><span class="state s-on">Active</span></td></tr>
+        <tr><td>Automations dashboard<small>Daily 7:30am</small></td><td>One page showing every job, task, routine and session, with its last and next run</td><td>Claude task, one script</td><td>Scheduled tasks and routines read only, local job records, the private dashboard page</td><td class="num">logged weekly</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Nightly backup<small>Daily 11:15pm</small></td><td>Export Open Brain and commit every record store</td><td>None</td><td>Open Brain read, local git with no remote</td><td class="num">0 tokens</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Bills reset<small>1st of the month</small></td><td>Untick last month's Paid boxes</td><td>None</td><td>One Notion page</td><td class="num">0 tokens</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Notion to Open Brain sync<small>Daily 11:10pm</small></td><td>Save notes from my homepage</td><td>Sonnet, only on change</td><td>Notion homepage, Open Brain, Calendar</td><td class="num">0 most nights</td><td><span class="state s-off">Paused</span></td></tr>
@@ -300,7 +301,7 @@ const AREAS = {
   email:   {name:"Email", blurb:"Sorting, cleanup and alerts, moved from four AI digests a day to rules.", runs:"Sorted inside the 7am brief<br>Gmail cleanup Mon 3:00am"},
   jobs:    {name:"Job search pipeline", blurb:"Finds roles, scores them against my profile, posts them to Notion and learns from what I reject.", runs:"Scrape daily 6:00am<br>Cleanup daily 8:45am<br>Target sweep Sun 7:00pm"},
   writing: {name:"Writing in my voice", blurb:"Keeps résumés and cover letters truthful and sounding like me across many separate chats.", runs:"Weekly review Sun 11:30am<br>Claude and ChatGPT drafting by hand"},
-  ops:     {name:"Keeping it all running", blurb:"Knowing every job is healthy, affordable and backed up.", runs:"Health check Sun 10:00am<br>Code review Sun 10:30am<br>Backup nightly 11:15pm"},
+  ops:     {name:"Keeping it all running", blurb:"Knowing every job is healthy, affordable and backed up.", runs:"Dashboard daily 7:30am<br>Health check Sun 10:00am<br>Code review Sun 10:30am<br>Backup nightly 11:15pm"},
   home:    {name:"Household and side projects", blurb:"Smaller tools, mostly rebuilt to use no AI at all.", runs:"Bills reset 1st, 6:00am<br>Tabscape in Chrome"}
 };
 const KINDS = {started:"Started", improved:"Improved", fixed:"Fixed", replaced:"Replaced", retired:"Retired"};
@@ -353,6 +354,7 @@ const E = [
  ["2026-10-05","jobs","replaced","One cleanup pass a day",`A rejection I'd labelled was archived the day after I marked it, before my reason was saved, because two archivers ran on different rules. One daily pass now learns title exclusions from roles I mark Not Related, saves my labels, gives dead rows three days and logs every archived row for later analysis.`],
  ["2026-10-05","brief","improved","Email updates my application status",`The brief reads new mail from employers I've applied to and updates the status in Notion. The first test run found 7 real rejections and no false ones.`],
  ["2026-10-05","ops","started","This logbook",`I asked Claude to pull together everything I've built since March. It drew on my Open Brain notes, the automations registry, the git history and the folders of retired routines, and I read the draft against what I remember and corrected what it got wrong. My first correction was the /consensus entry, which described a workflow I'd stopped using. The logbook now lives on GitHub, and one script rebuilds it for GitHub and my portfolio site every time something changes.`],
+ ["2026-11-04","ops","started","One dashboard for everything Claude runs",`I wanted one place to see everything Claude does in the background. Before building anything, Claude looked at what actually exists on my Mac and in my account. The dashboard lists every scheduled job, Claude task, cloud routine and working session, and each row shows when it last ran and when it runs next. A row opens its session or gives me the command to run it, and anything retired or paused stays out of the way behind one toggle. A plain script gathers most of it for free, and one small Claude run each morning adds the parts only Claude can see. A new job shows up as soon as it's in the registry.`],
  ["2026-10-05","jobs","started","Target employer sweep",`A weekly sweep of employers I keep on a list in Notion, read from their public job feeds and scored the same way as everything else.`]
 ];
 

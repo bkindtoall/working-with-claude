@@ -32,7 +32,7 @@ docs.mkdir(exist_ok=True)
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {title}
-<meta name="description" content="Personal automations built with Claude, March to October 2026: an AI tool inventory, the upkeep behind it, and a logbook of what was built, fixed, replaced and retired.">
+<meta name="description" content="Personal automations built with Claude, March to November 2026: an AI tool inventory, the upkeep behind it, and a logbook of what was built, fixed, replaced and retired.">
 {fonts}
 <style>body{{margin:0}}{css}</style>
 </head>
