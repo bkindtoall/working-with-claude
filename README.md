@@ -13,7 +13,7 @@ The code and data stay private because they hold my career and household records
 | | |
 |---|---|
 | **15** | scheduled jobs tracked in one registry with a weekly health check |
-| **3,387** | notes in Open Brain, my personal knowledge base |
+| **4,043** | notes in Open Brain, my personal knowledge base |
 | **460K → 7K** | tokens per morning brief after the rebuild |
 | **~$151 → ~$50** | monthly cost of AI job scoring, on the same model |
 
@@ -37,7 +37,7 @@ flowchart LR
     CH[My chats with Claude]
   end
   subgraph Systems
-    JP[Job pipeline<br/>filter, AI score, clean up]
+    JP[Job pipeline<br/>filter, AI score, pick, clean up]
     MB[Morning brief<br/>script + one small AI call]
     OB[Open Brain +<br/>weekly review]
     HC[Registry, health check,<br/>code review, backups]
@@ -70,7 +70,7 @@ Each of these started as a specific problem. They're now the rules every new aut
 ## The work, by area
 
 ### Memory and home base
-*Open Brain (3,387 notes) and a Notion homepage*
+*Open Brain (4,043 notes) and a Notion homepage*
 
 - **Mar 22 · Started · Open Brain.** I set up a personal knowledge system from a published build guide, using Supabase, vector search and MCP so any AI tool I use can read from it and write to it. Then I imported 2,091 of my ChatGPT conversations going back to 2023.
 - **Mar 27 · Started · Notion Command Center.** Notion became the place I track my day, with archiving rules so the page only shows what's current.
@@ -96,7 +96,7 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Sep 17 · Fixed · Cleanup was deleting interview invites.** It trashed mail from Greenhouse, Lever, Workday and other applicant tracking systems after 7 days. Those now archive after 30.
 
 ### Job search pipeline
-*Scrape daily 6:00am; cleanup 8:45am; target sweep Sundays 7:00pm*
+*Scrape and top picks daily 4:00pm; cleanup 8:45am; target sweep Sundays 7:00pm*
 
 - **Apr 23 · Started · Daily GRC job digest**, a Claude routine searching the web each morning. *(~1.7M tokens a run)*
 - **Jun 2 · Started · Job board scraper** in Python, posting new listings to a Notion database every morning.
@@ -111,6 +111,15 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Sep 15 · Improved · Teaching the scorer from my no's.** I mark a poor match "Does Not Meet" with one line about why, and those reasons are saved before any row is archived.
 - **Oct 5 · Replaced · One cleanup pass a day.** Two archivers ran on different rules, and one archived a labelled rejection before my reason was saved. One daily pass now learns from roles I mark Not Related, saves my labels and logs every archived row.
 - **Oct 5 · Started · Target employer sweep** of an employer list I keep in Notion, scored the same way as everything else.
+- **Oct 9 · Fixed · Batch runs that paid twice.** 13 of 23 scoring runs had timed out and rescored every job at full price. A timed-out batch now keeps what it finished, and one warm-up call writes the prompt cache for the whole batch. The run moved to 4pm.
+- **Oct 14 · Improved · A training and instructional design lane.** I see training content as a bridge into privacy work. Training documents count as core documentation work, and course design sits a tier lower until I have a portfolio sample.
+- **Oct 15 · Started · VetJobs for on-site Seattle roles.** Every search word has to be in the title and the city on my Seattle-area list, after the first test sent seven bank lockbox clerks through on “risk and compliance.” *(about 4 jobs a week)*
+- **Nov 6 · Fixed · LinkedIn had been running one search.** Fixing its move to a new AI results page turned up an older bug, so LinkedIn had only ever run one broad search. All 28 phrases found 261 jobs on the first run, more than my budget allows, so it runs the 8 closest to privacy and records work.
+- **Nov 6 · Improved · Thirty days of memory for repeat postings.** 25 of 320 recent rows were repeats from a second board or a repost. Every board now skips a title and company it posted in the last 30 days.
+- **Nov 10 · Started · Employers' own career boards.** The run reads 110 employers' own job boards, so the Notion link goes straight to the employer's posting, and keeps only Seattle-area and US remote jobs before scoring.
+- **Nov 12 · Fixed · LinkedIn was ignoring my location.** Only 1 of 15 recent LinkedIn jobs was in Washington. The search now uses LinkedIn's own Seattle area code, and the repeat check learned common abbreviations.
+- **Nov 16 · Started · Top picks each day.** One Opus call reads the day's strongest candidates side by side, calibrated on jobs I've kept and rejected and on my career record, and picks up to three on weekdays. Each pick carries a short reason and shows up in my morning brief. *(~$0.20–0.55 a run)*
+- **Nov 17 · Improved · Staying in my privacy lane.** A job has to touch privacy, governance or public records to count, by a rule I wrote in my own words. A free description check drops the rest before scoring. Rescoring a week of judged rows dropped all 7 I'd marked Not Interested.
 
 ### Writing in my voice
 *Weekly review Sundays 11:30am; Claude and ChatGPT drafting by hand*
@@ -121,6 +130,9 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Sep 20 · Fixed · The record only says what I said.** Some entries marked verified were really Claude's inferences, and two were wrong. Records now carry only my own words.
 - **Sep 21 · Improved · Settled decisions stay settled.** After one résumé detail flipped four times, decisions are recorded as final and Claude asks once before reopening anything.
 - **Sep 24 · Fixed · Newer corrections win** over the weekly record, so a Tuesday correction doesn't lose to Monday's rebuild.
+- **Oct 9 · Started · A library of every résumé line I've used.** A script files each line from my saved résumés under the story it tells, grouped as worked, volunteered or upskilling. The first pass placed 444 lines from 44 résumés, and I retired 28 that no longer hold up.
+- **Oct 9 · Improved · A tested handoff for my résumé skill.** No script can upload a claude.ai skill, so fixes go to a local source copy, a release step tests that each rule refuses a broken copy, and my brief reminds me to upload it.
+- **Oct 9 · Improved · Preferences that never became rules.** Repeated trials are grouped so I can promote one with a single tick, and old wording left in a record after I changed it gets flagged. The first run found 15.
 
 ### Keeping it all running
 *Dashboard daily 7:30am; health check Sundays 10:00am; code review Sundays 10:30am; backup nightly 11:15pm*
@@ -149,7 +161,7 @@ My registry as of November 2026, in plain language. Usage comes from the per-run
 
 | Tool | Schedule | Use case | AI used | Access it holds | Usage | State |
 |---|---|---|---|---|---|---|
-| Job scraper and scoring | Daily 6:00am | Find new roles and score them against my profile | Opus 5, batch | Public job boards, Notion Job Listings, API key in Keychain | ~$1.41–2.25/run | Active |
+| Job scraper, scoring and top picks | Daily 4:00pm | Find new roles, score them against my profile and pick the best few | Opus 5, batch; one Opus call for top picks | Public job boards and employer career boards, Notion Job Listings, my career record read only, API key in Keychain | ~$1.41–2.25/run; picks ~$0.20–0.55 | Active |
 | Daily job cleanup | Daily 8:45am | Learn from my rejections, save labels, archive dead rows | None | Notion Job Listings | 0 tokens | Active |
 | Target employer sweep | Sundays 7:00pm | Check employers on my list for new roles | Opus 5, batch | Public career feeds, Notion | ≤25 jobs, ~2¢ each | Active |
 | Morning brief | Daily 7:00am | One page with my day, email that needs me and application status | Haiku 4.5, one call | Gmail read-only, Calendar, Notion homepage and to-dos, Open Brain | ~7K tokens/run | Active |
