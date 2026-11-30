@@ -12,8 +12,8 @@ The code and data stay private because they hold my career and household records
 
 | | |
 |---|---|
-| **15** | scheduled jobs tracked in one registry with a weekly health check |
-| **4,043** | notes in Open Brain, my personal knowledge base |
+| **16** | scheduled jobs tracked in one registry with a weekly health check |
+| **4,068** | notes in Open Brain, my personal knowledge base |
 | **460K → 7K** | tokens per morning brief after the rebuild |
 | **~$151 → ~$50** | monthly cost of AI job scoring, on the same model |
 
@@ -70,7 +70,7 @@ Each of these started as a specific problem. They're now the rules every new aut
 ## The work, by area
 
 ### Memory and home base
-*Open Brain (4,043 notes) and a Notion homepage*
+*Open Brain (4,068 notes) and a Notion homepage*
 
 - **Mar 22 · Started · Open Brain.** I set up a personal knowledge system from a published build guide, using Supabase, vector search and MCP so any AI tool I use can read from it and write to it. Then I imported 2,091 of my ChatGPT conversations going back to 2023.
 - **Mar 27 · Started · Notion Command Center.** Notion became the place I track my day, with archiving rules so the page only shows what's current.
@@ -135,7 +135,7 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Oct 9 · Improved · Preferences that never became rules.** Repeated trials are grouped so I can promote one with a single tick, and old wording left in a record after I changed it gets flagged. The first run found 15.
 
 ### Keeping it all running
-*Dashboard daily 7:30am; health check Sundays 10:00am; code review Sundays 10:30am; backup nightly 11:15pm*
+*Dashboard daily 7:30am; health check Sundays 10:00am; code review Sundays 10:30am; logbook draft Sundays 2:10pm; backup nightly 11:15pm*
 
 - **Jun 10 · Fixed · "Operation not permitted."** Jobs ran by hand and failed on schedule because macOS privacy protection blocks background jobs from the Documents folder. We moved every project out. A few older routines stopped in the move unnoticed, which is part of why the health check exists.
 - **Jul 15 · Started · Automations registry and health check**, after a Gmail cron job failed silently for weeks because it called the wrong copy of Python.
@@ -148,6 +148,8 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Oct 2 · Started · Weekly AI code review.** My rotation design has Sonnet review one changed automation a week. The first full pass found 60 issues and we fixed 10 that day. Medium effort missed a known bug and high effort ranked it first, so it runs at high.
 - **Oct 5 · Started · This logbook.** Claude pulled together everything I've built since March from my Open Brain notes, the automations registry, the git history and the folders of retired routines. I read the draft against what I remember and corrected what it got wrong, starting with the /consensus entry, which described a workflow I'd stopped using. One script now rebuilds it for GitHub and my portfolio site every time something changes.
 - **Nov 4 · Started · One dashboard for everything Claude runs.** I wanted one place to see everything Claude does in the background. Before building anything, Claude looked at what actually exists on my Mac and in my account. The dashboard lists every scheduled job, Claude task, cloud routine and working session, and each row shows when it last ran and when it runs next. A row opens its session or gives me the command to run it, and anything retired or paused stays out of the way behind one toggle. A plain script gathers most of it for free, and one small Claude run each morning adds the parts only Claude can see. A new job shows up as soon as it's in the registry.
+- **Nov 25 · Started · A weekly draft of this logbook.** A Sunday job gathers what changed since the last publish and drafts new entries with one Sonnet call, then a script lints them. Nothing publishes until I review the draft and say go.
+- **Nov 29 · Improved · Health check reads each job's output.** Twelve jobs now name an output file and the longest it can go without an update. If a file goes past that, the job has stopped doing its work, and the weekly check flags it.
 
 ### Household and side projects
 
@@ -172,6 +174,7 @@ My registry as of November 2026, in plain language. Usage comes from the per-run
 | Weekly code review | Sundays 10:30am | Find bugs in one changed automation a week | Sonnet 5.5, high effort | Local code, read only | ~25K tokens/unit | Active |
 | Health check | Sundays 10:00am | Compare the registry with what's running, read error logs, report usage | Claude task, one script | One exact permission, Notion health log | logged weekly | Active |
 | Automations dashboard | Daily 7:30am | One page showing every job, task, routine and session, with its last and next run | Claude task, one script | Scheduled tasks and routines read only, local job records, the private dashboard page | logged weekly | Active |
+| Logbook draft | Sundays 2:10pm | Draft new entries for this page from what changed that week, for me to review | Sonnet 5.5, one call, only when something changed | Local registry, project notes and code read only, my Open Brain notes about the portfolio | ~24K tokens a run; 0 in a quiet week | Active |
 | Nightly backup | Daily 11:15pm | Export Open Brain and commit every record store | None | Open Brain read, local git with no remote | 0 tokens | Active |
 | Bills reset | 1st of the month | Untick last month's Paid boxes | None | One Notion page | 0 tokens | Active |
 | Notion to Open Brain sync | Daily 11:10pm | Save notes from my homepage | Sonnet, only on change | Notion homepage, Open Brain, Calendar | 0 most nights | Paused |

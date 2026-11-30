@@ -152,8 +152,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font
     <p>This page is the record of that work, including the routines that were improved, replaced or retired along the way.</p>
   </div>
   <div class="figures" aria-label="Figures from the work">
-    <div class="fig"><b>15</b><span>scheduled jobs tracked in one registry with a weekly health check</span></div>
-    <div class="fig"><b>4,043</b><span>notes in Open Brain, my personal knowledge base</span></div>
+    <div class="fig"><b>16</b><span>scheduled jobs tracked in one registry with a weekly health check</span></div>
+    <div class="fig"><b>4,068</b><span>notes in Open Brain, my personal knowledge base</span></div>
     <div class="fig"><b>460K → 7K</b><span>tokens per morning brief after the rebuild</span></div>
     <div class="fig"><b>~$151 → ~$50</b><span>monthly cost of AI job scoring, same model</span></div>
   </div>
@@ -227,6 +227,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font
         <tr><td>Weekly code review<small>Sundays 10:30am</small></td><td>Find bugs in one changed automation a week</td><td>Sonnet 5.5, high effort</td><td>Local code, read only</td><td class="num">~25K tokens/unit</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Health check<small>Sundays 10:00am</small></td><td>Compare the registry with what's running, read error logs, report usage</td><td>Claude task, one script</td><td>One exact permission, Notion health log</td><td class="num">logged weekly</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Automations dashboard<small>Daily 7:30am</small></td><td>One page showing every job, task, routine and session, with its last and next run</td><td>Claude task, one script</td><td>Scheduled tasks and routines read only, local job records, the private dashboard page</td><td class="num">logged weekly</td><td><span class="state s-on">Active</span></td></tr>
+        <tr><td>Logbook draft<small>Sundays 2:10pm</small></td><td>Draft new entries for this page from what changed that week, for me to review</td><td>Sonnet 5.5, one call, only when something changed</td><td>Local registry, project notes and code read only, my Open Brain notes about the portfolio</td><td class="num">~24K tokens a run; 0 in a quiet week</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Nightly backup<small>Daily 11:15pm</small></td><td>Export Open Brain and commit every record store</td><td>None</td><td>Open Brain read, local git with no remote</td><td class="num">0 tokens</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Bills reset<small>1st of the month</small></td><td>Untick last month's Paid boxes</td><td>None</td><td>One Notion page</td><td class="num">0 tokens</td><td><span class="state s-on">Active</span></td></tr>
         <tr><td>Notion to Open Brain sync<small>Daily 11:10pm</small></td><td>Save notes from my homepage</td><td>Sonnet, only on change</td><td>Notion homepage, Open Brain, Calendar</td><td class="num">0 most nights</td><td><span class="state s-off">Paused</span></td></tr>
@@ -302,12 +303,12 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font
 </div>
 <script>
 const AREAS = {
-  memory:  {name:"Memory and home base", blurb:"A knowledge base every AI tool I use can read and write, and a Notion homepage where I track my day.", runs:"Open Brain · 4,043 notes<br>Notion homepage"},
+  memory:  {name:"Memory and home base", blurb:"A knowledge base every AI tool I use can read and write, and a Notion homepage where I track my day.", runs:"Open Brain · 4,068 notes<br>Notion homepage"},
   brief:   {name:"Morning brief", blurb:"One page each morning with my calendar, commitments, email that needs me and where my applications stand.", runs:"Daily 7:00am<br>~7,000 tokens a run"},
   email:   {name:"Email", blurb:"Sorting, cleanup and alerts, moved from four AI digests a day to rules.", runs:"Sorted inside the 7am brief<br>Gmail cleanup Mon 3:00am"},
   jobs:    {name:"Job search pipeline", blurb:"Finds roles, scores them against my profile, picks the best few each day and learns from what I reject.", runs:"Scrape and top picks daily 4:00pm<br>Cleanup daily 8:45am<br>Target sweep Sun 7:00pm"},
   writing: {name:"Writing in my voice", blurb:"Keeps résumés and cover letters truthful and sounding like me across many separate chats.", runs:"Weekly review Sun 11:30am<br>Claude and ChatGPT drafting by hand"},
-  ops:     {name:"Keeping it all running", blurb:"Knowing every job is healthy, affordable and backed up.", runs:"Dashboard daily 7:30am<br>Health check Sun 10:00am<br>Code review Sun 10:30am<br>Backup nightly 11:15pm"},
+  ops:     {name:"Keeping it all running", blurb:"Knowing every job is healthy, affordable and backed up.", runs:"Dashboard daily 7:30am<br>Health check Sun 10:00am<br>Code review Sun 10:30am<br>Logbook draft Sun 2:10pm<br>Backup nightly 11:15pm"},
   home:    {name:"Household and side projects", blurb:"Smaller tools, mostly rebuilt to use no AI at all.", runs:"Bills reset 1st, 6:00am<br>Tabscape in Chrome"}
 };
 const KINDS = {started:"Started", improved:"Improved", fixed:"Fixed", replaced:"Replaced", retired:"Retired"};
@@ -373,7 +374,9 @@ const E = [
  ["2026-11-10","jobs","started","Employers' own career boards",`I wanted to search remote-first companies and local employers directly, even if it costs more tokens. The run now reads 110 employers' own job boards, so the link in Notion goes straight to the employer's posting. It keeps only Seattle-area and US remote jobs before anything is scored, since most of these boards are full of London and Bengaluru roles.`],
  ["2026-11-12","jobs","fixed","LinkedIn was ignoring my location",`By November 11, only 1 of the last 15 LinkedIn jobs posted was in Washington. The new results page silently drops the location setting, so the search now uses LinkedIn's own Seattle area code and returns only local and US remote roles. The same day, the repeat check learned common abbreviations, so a reposted “Sr. Admin” matches the “Senior Administrator” it already saw.`],
  ["2026-11-16","jobs","started","Top picks each day",`After scoring, one Opus call reads the day's strongest candidates side by side, calibrated on jobs I've kept and rejected and on my career record, and picks up to three on weekdays and one on weekends. Each pick carries a short reason, along with why the runners-up were passed over. The picks show up in my morning brief until I apply or pass.`,"~$0.20–0.55 a run"],
- ["2026-11-17","jobs","improved","Staying in my privacy lane",`I wrote a rule in my own words that a job has to touch privacy, governance or public records to count. A free check of each description now drops anything that doesn't before it's scored, and AI-training gig companies are blocked. Public records and data governance count, and admin-only HIPAA roles don't. Rescoring a week of rows I had already judged dropped all 7 I'd marked Not Interested.`]
+ ["2026-11-17","jobs","improved","Staying in my privacy lane",`I wrote a rule in my own words that a job has to touch privacy, governance or public records to count. A free check of each description now drops anything that doesn't before it's scored, and AI-training gig companies are blocked. Public records and data governance count, and admin-only HIPAA roles don't. Rescoring a week of rows I had already judged dropped all 7 I'd marked Not Interested.`],
+ ["2026-11-25", "ops", "started", "A weekly draft of this logbook",`I wanted this logbook to stay current without me remembering to update it. A weekly job now gathers what changed in my registry and project notes since the last publish. If something changed, one Sonnet call drafts new entries, and a script checks the draft against my writing rules and against the sources. A week with no changes costs no tokens. Nothing publishes on its own. My morning brief shows a reminder until I review the draft in Claude Code, edit it and say go, and every publish resets the baseline for the next week's draft.`, "First run: 24K tokens in, 1.8K out"],
+ ["2026-11-29", "ops", "improved", "Health check reads each job's output",`A job can run on schedule with a quiet error log and still produce nothing, so the health check now looks for its output. Twelve jobs in the registry now name an output file and the longest it can go without being updated. The scraper, cleanup, brief, backup and weekly jobs are covered. The weekly code review has no dated output on weeks with no code changes, so I left it unchecked and noted what would make it checkable.`]
 ];
 
 E.sort((x,y)=>x[0].localeCompare(y[0]));

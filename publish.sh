@@ -10,3 +10,5 @@ if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
 git commit -q -m "${1:-Update logbook}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git push -q
 git log -1 --format='Pushed %h: %s'
+# Any publish makes the logbook current, so the weekly draft starts from here (2026-11-25).
+python3 ~/Claude/Scheduled/portfolio_draft/draft.py done
