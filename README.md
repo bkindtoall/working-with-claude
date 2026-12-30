@@ -1,6 +1,6 @@
 # What I've built and kept running with Claude
 
-**Patricia Filipovic** · March to November 2026 · [craftingmetrics.com](https://craftingmetrics.com) · [Interactive version](https://bkindtoall.github.io/working-with-claude/) · [On my portfolio site](https://craftingmetrics.com/working-with-claude/)
+**Patricia Filipovic** · March to December 2026 · [craftingmetrics.com](https://craftingmetrics.com) · [Interactive version](https://bkindtoall.github.io/working-with-claude/) · [On my portfolio site](https://craftingmetrics.com/working-with-claude/)
 
 Since March 2026 I've been building personal systems with Claude that run my job search, my mornings and my email. I've become quite comfortable working with AI and maintaining the agents and automations I build, mostly with Claude (Chat, Code, and Cowork) and ChatGPT (Chat and Codex), including connecting them through APIs to other software like Notion.
 
@@ -13,7 +13,7 @@ The code and data stay private because they hold my career and household records
 | | |
 |---|---|
 | **16** | scheduled jobs tracked in one registry with a weekly health check |
-| **4,068** | notes in Open Brain, my personal knowledge base |
+| **4,454** | notes in Open Brain, my personal knowledge base |
 | **460K → 7K** | tokens per morning brief after the rebuild |
 | **~$151 → ~$50** | monthly cost of AI job scoring, on the same model |
 
@@ -70,11 +70,12 @@ Each of these started as a specific problem. They're now the rules every new aut
 ## The work, by area
 
 ### Memory and home base
-*Open Brain (4,068 notes) and a Notion homepage*
+*Open Brain (4,454 notes) and a Notion homepage*
 
 - **Mar 22 · Started · Open Brain.** I set up a personal knowledge system from a published build guide, using Supabase, vector search and MCP so any AI tool I use can read from it and write to it. Then I imported 2,091 of my ChatGPT conversations going back to 2023.
 - **Mar 27 · Started · Notion Command Center.** Notion became the place I track my day, with archiving rules so the page only shows what's current.
 - **Apr 20 · Improved · Open Brain connected everywhere.** I deployed its connector as a Supabase Edge Function so every Claude session could use it, and settled the split I still use. Notion is where I track things, and Open Brain is where knowledge lives. Later I moved the access key out of the connection URL and into a request header.
+- **Dec 14 · Started · Open loops that don't drop.** A nightly job saves a digest of each long Claude Code session, and any thread I left unanswered becomes a row in my Notion To Do database until I settle it.
 
 ### Morning brief
 *Daily 7:00am, about 7,000 tokens a run*
@@ -84,6 +85,7 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Sep 23 · Improved · One place to track applications.** The brief notes when an employer confirmed my application and when I last heard from them, and prompts a check-in at 14 days, or 28 for public sector roles.
 - **Oct 2 · Improved · Checkboxes.** Emails waiting on me and open questions are tickable. A ticked email stays hidden until a new message arrives, and a ticked question isn't asked again.
 - **Oct 5 · Improved · Email updates application status.** The brief reads new mail from employers I've applied to and updates the status in Notion. The first test run found 7 real rejections and no false ones.
+- **Dec 16 · Improved · A shorter brief.** Open loops, to-dos and high job listings moved to a Notion view on my homepage. Today has a fixed order starting with Needs you, and five sections are gone.
 
 ### Email
 *Sorted inside the 7am brief; Gmail cleanup Mondays 3:00am*
@@ -94,6 +96,7 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Sep 17 · Replaced · Email sorted by rules inside the brief.** No extra AI call. A separate alert texts me when an employer needs an answer or a bill has a problem, with only a category and a count.
 - **Sep 17 · Improved · Least access for each job.** The brief and the alerts share a read-only Gmail token that neither one rewrites. The cleanup job deletes mail, so it keeps write access on a separate token of its own.
 - **Sep 17 · Fixed · Cleanup was deleting interview invites.** It trashed mail from Greenhouse, Lever, Workday and other applicant tracking systems after 7 days. Those now archive after 30.
+- **Dec 15 · Started · Planning for Google's new AI tool rule.** I checked every script that calls Google's APIs against the February 2027 rule. Only the morning brief needs to move, and the plan starts January 11. Nothing live has changed.
 
 ### Job search pipeline
 *Scrape and top picks daily 4:00pm; cleanup 8:45am; target sweep Sundays 7:00pm*
@@ -120,6 +123,7 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Nov 12 · Fixed · LinkedIn was ignoring my location.** Only 1 of 15 recent LinkedIn jobs was in Washington. The search now uses LinkedIn's own Seattle area code, and the repeat check learned common abbreviations.
 - **Nov 16 · Started · Top picks each day.** One Opus call reads the day's strongest candidates side by side, calibrated on jobs I've kept and rejected and on my career record, and picks up to three on weekdays. Each pick carries a short reason and shows up in my morning brief. *(~$0.20–0.55 a run)*
 - **Nov 17 · Improved · Staying in my privacy lane.** A job has to touch privacy, governance or public records to count, by a rule I wrote in my own words. A free description check drops the rest before scoring. Rescoring a week of judged rows dropped all 7 I'd marked Not Interested.
+- **Nov 30 · Improved · Top picks cut to fit my application time.** Weekdays allow up to two (the prompt aims for one), the weekend gets one pick in total, and holidays get one. The judging stays as it was.
 
 ### Writing in my voice
 *Weekly review Sundays 11:30am; Claude and ChatGPT drafting by hand*
@@ -135,7 +139,7 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Oct 9 · Improved · Preferences that never became rules.** Repeated trials are grouped so I can promote one with a single tick, and old wording left in a record after I changed it gets flagged. The first run found 15.
 
 ### Keeping it all running
-*Dashboard daily 7:30am; health check Sundays 10:00am; code review Sundays 10:30am; logbook draft Sundays 2:10pm; backup nightly 11:15pm*
+*Dashboard daily 9:30pm; failure check daily 11:45am; health check Sundays 10:00am; code review Sundays 10:30am; logbook draft Fridays 11:15am; backup nightly 11:15pm*
 
 - **Jun 10 · Fixed · "Operation not permitted."** Jobs ran by hand and failed on schedule because macOS privacy protection blocks background jobs from the Documents folder. We moved every project out. A few older routines stopped in the move unnoticed, which is part of why the health check exists.
 - **Jul 15 · Started · Automations registry and health check**, after a Gmail cron job failed silently for weeks because it called the wrong copy of Python.
@@ -148,18 +152,20 @@ Each of these started as a specific problem. They're now the rules every new aut
 - **Oct 2 · Started · Weekly AI code review.** My rotation design has Sonnet review one changed automation a week. The first full pass found 60 issues and we fixed 10 that day. Medium effort missed a known bug and high effort ranked it first, so it runs at high.
 - **Oct 5 · Started · This logbook.** Claude pulled together everything I've built since March from my Open Brain notes, the automations registry, the git history and the folders of retired routines. I read the draft against what I remember and corrected what it got wrong, starting with the /consensus entry, which described a workflow I'd stopped using. One script now rebuilds it for GitHub and my portfolio site every time something changes.
 - **Nov 4 · Started · One dashboard for everything Claude runs.** I wanted one place to see everything Claude does in the background. Before building anything, Claude looked at what actually exists on my Mac and in my account. The dashboard lists every scheduled job, Claude task, cloud routine and working session, and each row shows when it last ran and when it runs next. A row opens its session or gives me the command to run it, and anything retired or paused stays out of the way behind one toggle. A plain script gathers most of it for free, and one small Claude run each morning adds the parts only Claude can see. A new job shows up as soon as it's in the registry.
-- **Nov 25 · Started · A weekly draft of this logbook.** A Sunday job gathers what changed since the last publish and drafts new entries with one Sonnet call, then a script lints them. Nothing publishes until I review the draft and say go.
+- **Nov 25 · Started · A weekly draft of this logbook.** A weekly job gathers what changed since the last publish and drafts new entries with one Sonnet call, then a script lints them. Nothing publishes until I review the draft and say go.
 - **Nov 29 · Improved · Health check reads each job's output.** Twelve jobs now name an output file and the longest it can go without an update. If a file goes past that, the job has stopped doing its work, and the weekly check flags it.
+- **Dec 7 · Replaced · The dashboard becomes a local page.** The daily Claude task kept stalling on an approval prompt, and its upload step needs approval on every call. A script now rebuilds a local page nightly at 9:30pm with no tokens. *(0 tokens a night)*
+- **Dec 15 · Started · A daily failure check.** A Haiku task runs the health check script, checks the Claude task runs and replies with only what failed, so failures show up in the Code tab. *(est. 3–5K tokens a run)*
 
 ### Household and side projects
 
-- **Apr 20 → Sep 17 · Replaced · Nightly Notion sync.** The original used about 690,000 tokens a run to save roughly one note. The rebuild checks for changes for free first. Paused while I decide whether I still need it.
+- **Apr 20 → Sep 17 · Replaced · Nightly Notion sync.** The original used about 690,000 tokens a run to save roughly one note. The rebuild checks for changes for free first. Retired in December without ever being installed.
 - **Jun 8 → Sep 14 · Replaced · Monthly bills reset.** About a million tokens a run to untick checkboxes, now a small script with no AI.
 - **Sep 30 · Started · Tabscape**, a Chrome extension that groups open tabs into boxes on the new tab page. Plain JavaScript, no AI, no server, with a test that fails if its permissions drift.
 
 ## Inventory
 
-My registry as of November 2026, in plain language. Usage comes from the per-run token logs.
+My registry as of December 2026, in plain language. Usage comes from the per-run token logs.
 
 | Tool | Schedule | Use case | AI used | Access it holds | Usage | State |
 |---|---|---|---|---|---|---|
@@ -167,17 +173,19 @@ My registry as of November 2026, in plain language. Usage comes from the per-run
 | Daily job cleanup | Daily 8:45am | Learn from my rejections, save labels, archive dead rows | None | Notion Job Listings | 0 tokens | Active |
 | Target employer sweep | Sundays 7:00pm | Check employers on my list for new roles | Opus 5, batch | Public career feeds, Notion | ≤25 jobs, ~2¢ each | Active |
 | Morning brief | Daily 7:00am | One page with my day, email that needs me and application status | Haiku 4.5, one call | Gmail read-only, Calendar, Notion homepage and to-dos, Open Brain | ~7K tokens/run | Active |
-| Email alerts | Every 15 min, 7am–9pm | Text me when an employer or a bill needs me | None | Gmail read-only (shared, never rewritten), Messages | 0 tokens | Awaiting first supervised run |
+| Email alerts | Every 15 min, 7am–9pm | Text me when an employer or a bill needs me | None | Gmail read-only (shared, never rewritten), Messages | 0 tokens | Paused |
 | Gmail cleanup | Mondays 3:00am | Clear promotions and old mail | None | Gmail with write access, on its own token | 0 tokens | Active |
 | Weekly review | Sundays 11:30am | Fold my corrections into the verified career record | Sonnet | Open Brain, Notion review page, local records | ~350–450K tokens/run | Active |
 | Review apply step | Daily 8:00pm | Apply the changes I approved | None | Notion review page, local records | 0 tokens | Active |
 | Weekly code review | Sundays 10:30am | Find bugs in one changed automation a week | Sonnet 5.5, high effort | Local code, read only | ~25K tokens/unit | Active |
 | Health check | Sundays 10:00am | Compare the registry with what's running, read error logs, report usage | Claude task, one script | One exact permission, Notion health log | logged weekly | Active |
-| Automations dashboard | Daily 7:30am | One page showing every job, task, routine and session, with its last and next run | Claude task, one script | Scheduled tasks and routines read only, local job records, the private dashboard page | logged weekly | Active |
-| Logbook draft | Sundays 2:10pm | Draft new entries for this page from what changed that week, for me to review | Sonnet 5.5, one call, only when something changed | Local registry, project notes and code read only, my Open Brain notes about the portfolio | ~24K tokens a run; 0 in a quiet week | Active |
+| Automations dashboard | Daily 9:30pm | One page showing every job, task, routine and session, with its last and next run | None | Scheduled tasks read only, local job records, a local page on my Mac | 0 tokens | Active |
+| Logbook draft | Fridays 11:15am | Draft new entries for this page from what changed that week, for me to review | Sonnet 5.5, one call, only when something changed | Local registry, project notes and code read only, my Open Brain notes about the portfolio | ~24K tokens a run; 0 in a quiet week | Active |
+| Failure check | Daily ~11:45am | Run the health check script, check Claude task runs and report only what failed | Haiku 5.5 | One exact permission, local logs and task run records | est. 3–5K tokens/run | Active |
+| Session digests | Daily 10:40pm, then ~11:00pm | Save a digest note of each long Claude Code session to Open Brain | None for the filter; Sonnet for the digest | Local session records read only, Open Brain | 0 tokens for the filter | Active |
 | Nightly backup | Daily 11:15pm | Export Open Brain and commit every record store | None | Open Brain read, local git with no remote | 0 tokens | Active |
 | Bills reset | 1st of the month | Untick last month's Paid boxes | None | One Notion page | 0 tokens | Active |
-| Notion to Open Brain sync | Daily 11:10pm | Save notes from my homepage | Sonnet, only on change | Notion homepage, Open Brain, Calendar | 0 most nights | Paused |
+| Notion to Open Brain sync | Retired Dec 7 | Save notes from my homepage | Sonnet, only on change | Notion homepage, Open Brain, Calendar | 0 most nights | Retired |
 | Interactive tools | On demand | Writing, building and reviewing | Claude Chat, Code and Cowork; ChatGPT Chat and Codex; Claude and ChatGPT review each other's drafts by copy and paste | Connectors to Open Brain, Notion, Gmail and Calendar | best current model | In use |
 
 ### Starting an inventory of your own
@@ -196,7 +204,7 @@ My registry as of November 2026, in plain language. Usage comes from the per-run
 | Morning Window recap | Mar–Jun | Lost in a folder move; mostly empty | Morning brief | 460K → 7K/run |
 | Daily GRC job digest | Apr–May | Web search was costly and inconsistent | Scraper + two niche boards | 1.7M/run → scraper |
 | Bills reset task | Jun | Needs no AI | Plain script | ~1M/run → 0 |
-| Nightly Notion sync task | Apr–May | Spent heavily for about one note a night | Change-gated script (paused) | 690K/run → 0 most nights |
+| Nightly Notion sync task | Apr–May | Spent heavily for about one note a night | Change-gated script (retired, never installed) | 690K/run → 0 most nights |
 | Side-by-side scoring test | Sep 5–10 | Proved batch matches live, 236 of 237 | Switched off | ~$25/month → 0 |
 | Two job archivers | Jul–Oct | One archived a row before my label was saved | One daily cleanup pass | no AI either way |
 | Duplicate Gmail cleanup | 9 Mondays | Pointed at a folder, never ran | Removed; drift check rewritten | n/a |
